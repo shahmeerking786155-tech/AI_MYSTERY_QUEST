@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}{{ case.title }} | Mystery Quest{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('index') }}">← All cases</a>
+<div class="case-heading"><div><div class="eyebrow">ACTIVE INVESTIGATION / {{ case.category|upper }}</div><h1>{{ case.title }}</h1></div><div class="score-box"><span>YOUR SCORE</span><strong id="score">{{ progress.score }}</strong><small>POINTS</small></div></div>
+<section class="story-panel"><div class="eyebrow">THE BRIEFING</div><p>{{ case.story }}</p></section>
+<div class="investigation-grid">
+  <section class="panel"><div class="panel-title"><span>01 / PERSONS OF INTEREST</span></div>
+    {% for suspect in case.suspects %}<div class="suspect"><div class="avatar">{{ suspect.name[0] }}</div><div><h3>{{ suspect.name }}</h3><p>{{ suspect.detail }}</p></div></div>{% endfor %}
+  </section>
+  <section class="panel"><div class="panel-title"><span>02 / EVIDENCE BOARD</span><span class="muted">+5 EACH</span></div>
+    {% for item in case.evidence %}<div class="evidence"><div><b>{{ item.title }}</b><p>{{ item.detail }}</p></div><button class="small-btn collect-btn" data-index="{{ loop.index0 }}" {% if loop.index0 in progress.evidence %}disabled{% endif %}>{% if loop.index0 in progress.evidence %}Collected ✓{% else %}Collect +{% endif %}</button></div>{% endfor %}
+  </section>
+  <section class="panel puzzle-panel"><div class="panel-title"><span>03 / LOGIC CHALLENGE</span><span class="muted">+20 POINTS</span></div><p>{{ case.puzzle }}</p>
+    <form id="puzzle-form" data-url="{{ url_for('submit_puzzle', case_id=case_id) }}"><input name="answer" placeholder="Enter your answer..." required {% if progress.puzzle_solved %}disabled{% endif %}><button class="btn" {% if progress.puzzle_solved %}disabled{% endif %}>Submit answer</button></form>
+    <div id="puzzle-message" class="feedback">{% if progress.puzzle_solved %}Puzzle solved ✓{% endif %}</div>
+  </section>
+  <section class="panel assistant-panel"><div class="panel-title"><span>04 / DETECTIVE AI</span><span class="ai-dot">● ONLINE / DEMO READY</span></div>
+    <p class="muted">Need a nudge? Ask the assistant or request a hint.</p>
+    <button class="outline-btn" id="hint-btn" data-url="{{ url_for('hint', case_id=case_id) }}">Get a hint</button><div id="hint-output" class="ai-output">Your hint will appear here.</div>
+    <form id="chat-form" data-url="{{ url_for('chat', case_id=case_id) }}"><input name="question" placeholder="Ask about the clues..." required><button class="btn">Ask AI</button></form><div id="chat-output" class="ai-output"></div>
+  </section>
+</div>
+<form method="post" action="{{ url_for('finish', case_id=case_id) }}" class="finish-row"><span class="muted">You can finish the case whenever you're ready.</span><button class="btn">Complete investigation →</button></form>
+{% endblock %}

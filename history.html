@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Game History | Mystery Quest{% endblock %}
+{% block content %}<div class="eyebrow">YOUR DETECTIVE JOURNAL</div><h1>Game history</h1><p class="muted">Your latest completed investigations are listed here.</p>
+<div class="panel history-panel">{% if history %}{% for row in history %}<div class="history-row"><div><b>{{ row.case_title }}</b><small>{{ row.played_at }} · {{ row.result }}</small></div><strong>{{ row.score }} pts</strong></div>{% endfor %}{% else %}<p>No completed cases yet. Open a case to begin your first investigation.</p>{% endif %}</div>{% endblock %}
